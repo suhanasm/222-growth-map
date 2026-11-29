@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Where 222 Could Go Next: Greater Boston Co-op Map</title>
-<meta name="description" content="Northeastern Co-op students work in Greater Boston towns where 222 has no events. Here is where to host first.">
+<meta name="description" content="Where Northeastern Co-op students work across Greater Boston, outside Boston’s inner core, and where 222 could host next.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -213,7 +213,8 @@ details.dd>summary b{font-size:1.1rem}
 #first p,.splitt,.lead3{font-size:1rem!important}
 .small,td,.legend,.legend span,.rk,.byline{font-size:.875rem!important}
 th{font-size:.8rem}
-@media(min-width:760px){.plan2 .row:nth-last-child(2){grid-column:1/-1}}
+.pitch{font-size:1.2rem;line-height:1.5;color:var(--ink);max-width:36em;margin:18px 0 0;font-weight:500}
+.method{font-size:.8rem!important;color:var(--muted);margin:56px 0 0;max-width:40em;line-height:1.5}
 </style></head><body>
 <div class="nav"><div><a href="#top">Summary</a><a href="#plan">The plan</a><a href="#map">Map</a><a href="#about">About me</a></div></div>
 <main id="app"></main>
@@ -283,19 +284,19 @@ function mapSvg(){
     s+='<text x="'+b.x+'" y="'+(b.y+3)+'" text-anchor="'+(b.right?'start':'end')+'" font-size="8.5" font-weight="'+(S.sel===t.n?700:500)+'" fill="var(--ink)" stroke="var(--bg2)" stroke-width="3" opacity="'+op+'" style="paint-order:stroke;pointer-events:none">'+esc(t.n)+'</text>';});
   return s+'</svg>';
 }
-function status(t){return t.ev?'<span class="tag l">Has a 222 event</span>':'<span class="tag" style="border-color:'+t.cl.c+';color:'+t.cl.c+'">No 222 event · '+esc(t.cl.n)+' area</span>';}
+function status(t){return t.ev?'<span class="tag l">Inner core</span>':'<span class="tag" style="border-color:'+t.cl.c+';color:'+t.cl.c+'">Outside the inner core · '+esc(t.cl.n)+' area</span>';}
 function panel(){
-  if(S.sel&&S.sel.indexOf("o:")===0){var o=O[+S.sel.slice(2)];return '<div class="card"><span class="tag l">Has a 222 event</span><h3>'+esc(o.n)+'</h3><p class="small muted" style="margin:0">'+esc(o.d)+'</p></div>';}
+  if(S.sel&&S.sel.indexOf("o:")===0){var o=O[+S.sel.slice(2)];return '<div class="card"><span class="tag l">Listed 222 event</span><h3>'+esc(o.n)+'</h3><p class="small muted" style="margin:0">'+esc(o.d)+'</p></div>';}
   var t=tw(S.sel);if(!t){return '';}
-  var rank=T.indexOf(t)+1,h='<div class="card"><h3>'+esc(t.n)+', MA</h3><p class="small muted">'+(t.mi?t.mi+' miles in a straight line from downtown Boston':'Downtown Boston')+'<br>#'+rank+' of the top 20 towns'+(t.ev?'':' · #'+(GAP.indexOf(t)+1)+' of the '+GAP.length+' with no 222 event')+'</p><div class="big">'+num(t.t)+'</div><p class="small muted">Co-op internships · '+(t.t/TOTAL*100).toFixed(1)+'% of the total</p><div>'+status(t)+'</div>';
+  var rank=T.indexOf(t)+1,h='<div class="card"><h3>'+esc(t.n)+', MA</h3><p class="small muted">'+(t.mi?t.mi+' miles in a straight line from downtown Boston':'Downtown Boston')+'<br>#'+rank+' of the top 20 towns'+(t.ev?'':' · #'+(GAP.indexOf(t)+1)+' of the '+GAP.length+' towns outside the inner core')+'</p><div class="big">'+num(t.t)+'</div><p class="small muted">Co-op internships · '+(t.t/TOTAL*100).toFixed(1)+'% of the total</p><div>'+status(t)+'</div>';
   if(t.ev){h+='<div class="lead">'+t.evs.map(function(o){return '<p class="small" style="margin:6px 0 0">'+esc(o.n)+': <span class="muted">'+esc(o.d)+'</span></p>';}).join("")+'</div>';}
   else{h+='<div class="lead"><p class="small" style="margin:0"><b>Largest town in '+esc(t.cl.n)+':</b> '+esc(t.cl.hub)+(t.cl.hub===t.n?' (this town)':'')+'</p></div>';}
   var v=VEN.filter(function(x){return x.town===t.n});
   if(v.length){h+='<div class="lead"><b>Candidate venue</b>'+v.map(function(x){return '<p class="small" style="margin:6px 0 0">'+esc(x.n)+': <span class="muted">'+esc(x.t)+'.</span></p>';}).join("")+'</div>';}
   return h+'</div>';
 }
-function listHtml(){var q=S.q.trim().toLowerCase();return T.filter(function(t){return (!q||t.n.toLowerCase().indexOf(q)>-1)&&(S.f==="all"||(S.f==="gap"&&!t.ev)||(S.f==="cov"&&t.ev));}).map(function(t){var sub=t.ev?'<span class="sub" style="color:var(--live)">Has a 222 event</span>':'<span class="sub" style="color:'+t.cl.c+'">No 222 event · '+esc(t.cl.n)+' area</span>';return '<button data-a="t" data-v="'+esc(t.n)+'" data-from="list" class="'+(S.sel===t.n?'sel':'')+'"><span class="nm"><span>'+(T.indexOf(t)+1)+'. '+esc(t.n)+'</span>'+sub+'</span><span>'+num(t.t)+'</span><span class="chev" aria-hidden="true">›</span></button>';}).join("")||'<p class="small muted">No match.</p>';}
-function chips(){var c=[["all","All "+T.length],["gap","No 222 event ("+GAP.length+")"],["cov","Has a 222 event ("+COV.length+")"]];return '<div class="chips">'+c.map(function(x){return '<button class="chip'+(S.f===x[0]?' on':'')+'" data-a="f" data-v="'+x[0]+'">'+x[1]+'</button>';}).join("")+'</div>';}
+function listHtml(){var q=S.q.trim().toLowerCase();return T.filter(function(t){return (!q||t.n.toLowerCase().indexOf(q)>-1)&&(S.f==="all"||(S.f==="gap"&&!t.ev)||(S.f==="cov"&&t.ev));}).map(function(t){var sub=t.ev?'<span class="sub" style="color:var(--live)">Inner core</span>':'<span class="sub" style="color:'+t.cl.c+'">Outside the inner core · '+esc(t.cl.n)+' area</span>';return '<button data-a="t" data-v="'+esc(t.n)+'" data-from="list" class="'+(S.sel===t.n?'sel':'')+'"><span class="nm"><span>'+(T.indexOf(t)+1)+'. '+esc(t.n)+'</span>'+sub+'</span><span>'+num(t.t)+'</span><span class="chev" aria-hidden="true">›</span></button>';}).join("")||'<p class="small muted">No match.</p>';}
+function chips(){var c=[["all","All "+T.length],["gap","Outside the inner core ("+GAP.length+")"],["cov","Inner core ("+COV.length+")"]];return '<div class="chips">'+c.map(function(x){return '<button class="chip'+(S.f===x[0]?' on':'')+'" data-a="f" data-v="'+x[0]+'">'+x[1]+'</button>';}).join("")+'</div>';}
 function clusters(){var mx=CL[0].sum;return CL.map(function(c){var v=VEN.filter(function(x){return x.town===c.hub})[0];
   return '<div class="card cl" style="border-left:4px solid '+c.c+'"><div class="top"><h3>'+esc(c.n)+'</h3><span class="n" style="color:'+c.c+'">'+num(c.sum)+'</span></div><p class="small muted" style="margin:2px 0 0">'+c.list.length+' towns · Co-op internships</p><div class="track"><div class="fill" style="width:'+(c.sum/mx*100).toFixed(1)+'%;background:'+c.c+'"></div></div><div class="tw">'+c.list.map(function(t){return '<button class="twb" data-a="t" data-v="'+esc(t.n)+'" data-from="list">'+esc(t.n)+'<b>'+num(t.t)+'</b></button>';}).join("")+'</div><p class="small" style="margin:12px 0 0"><b>Start in:</b> '+esc(c.hub)+(v?' · <span class="muted">'+esc(v.n)+'</span>':'')+'</p></div>';}).join("");}
 function venues(){return VEN.map(function(v){var t=tw(v.town);return '<div class="card"><span class="tag" style="border-color:'+t.cl.c+';color:'+t.cl.c+'">'+esc(t.cl.n)+' · '+esc(v.town)+'</span><h3>'+esc(v.n)+'</h3><p class="small muted">'+esc(v.t)+' · '+esc(v.a)+'</p><ul class="small" style="margin:8px 0;padding-left:18px">'+v.f.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul><p class="small" style="margin:0"><b>To confirm:</b> <span class="muted">'+esc(v.c)+'</span></p></div>';}).join("");}
@@ -308,33 +309,32 @@ function render(){
   var evList=names.slice(0,-1).join(", ")+" and "+names[names.length-1];
   var pc=Math.round(CS/TOTAL*100),pg=100-pc,cg='linear-gradient(90deg,'+CL.map(function(c,i){return c.c+' '+(i*25)+'% '+((i+1)*25)+'%';}).join(',')+')';
   var reach=GAP.filter(function(t){return mi(w,t)<=10;}),rs=sum(reach),bu=tw("Burlington"),rbl=GAP.filter(function(t){return mi(bu,t)<=10;}),rb=sum(rbl);
-  var lg='<span><b>No 222 event, by area:</b></span>'+CL.map(function(c){return '<span><span class="sw" style="background:'+c.c+'"></span>'+esc(c.n)+'</span>';}).join("");
+  var lg='<span><b>Outside the inner core, by area:</b></span>'+CL.map(function(c){return '<span><span class="sw" style="background:'+c.c+'"></span>'+esc(c.n)+'</span>';}).join("");
   var small=CL[CL.length-1],big=CL[0];
-  var first='<p style="margin:0 0 22px;font-size:1.05rem">One 222 event in Waltham, promoted first to Northeastern Co-op interns who work there and in nearby towns, and open to interns from other colleges too.</p><div class="rows plan2">'
-   +row('Why Waltham','It has '+num(w.t)+' Co-op internships, the most of any town without a 222 event. I picked it over Burlington, the largest town north of Boston without a 222 event, because it has more Co-op internships and is closer to Boston.<table class="vs" style="margin-top:12px"><thead><tr><th></th><th>Waltham</th><th>Burlington</th></tr></thead><tbody><tr><td>Co-op internships</td><td>'+num(w.t)+'</td><td>'+num(bu.t)+'</td></tr><tr><td>Miles from Boston</td><td>'+w.mi+'</td><td>'+bu.mi+'</td></tr></tbody></table>')
-   +row('What 222 gets','New members in towns where it has no events yet, a venue partner in a new town, and a tested playbook for opening more towns.')
-   +row('How it would run','One evening at Craft Food Halls CityPoint, a food hall with games that takes group bookings. 222’s usual format, promoted through Northeastern Co-op channels.')
-   +row('When, and why now','The next Co-op cycle starts in January. I would hold the event a few weeks in, once interns have settled into their jobs. Over 90% of Co-op internships start in January or June to August.')
-   +row('How I would measure it','Sign-ups, attendance, how far people traveled, and interest in a second event. The goal is to fill one full event and have enough interest to run a second.')
-   +row('Risk','Some Co-op interns live in Boston and commute out. I would hold the event right after work, near their offices, so no one has to travel back out.')
-   +row('Cost to 222','Low. The main cost is any venue minimum spend, which I would confirm before booking. I would handle the planning.')
-   +row('My role','Outreach, venue contact, coordination, and a written summary of results.')
-   +row('Next','If it works, repeat it north, farther west and south of Boston, starting in Burlington, Framingham and Quincy. The same analysis works for any city 222 is in.')
+  var first='<p style="margin:0 0 22px;font-size:1.05rem">One 222 event in Waltham, promoted first to Northeastern Co-op interns and open to interns and young professionals nearby.</p><div class="rows plan2">'
+   +row('Why Waltham','It has the most Co-op internships of any town outside Boston’s inner core. Burlington, the next largest, has fewer and is farther from Boston.<table class="vs" style="margin-top:12px"><thead><tr><th></th><th>Waltham</th><th>Burlington</th></tr></thead><tbody><tr><td>Co-op internships</td><td>'+num(w.t)+'</td><td>'+num(bu.t)+'</td></tr><tr><td>Miles from Boston</td><td>'+w.mi+'</td><td>'+bu.mi+'</td></tr></tbody></table>')
+   +row('What 222 gets','Potential new members, a local venue partnership, and a playbook for opening more towns.')
+   +row('How it would run','One evening in 222’s usual format at Craft Food Halls CityPoint, a food hall that takes group bookings, promoted through Northeastern Co-op channels.')
+   +row('When, and why now','A few weeks into the January Co-op cycle, once interns have settled in. Over 90% of Co-op internships start in January or June to August.')
+   +row('How I would measure it','Sign-ups, attendance and interest in a second event. The goal is to fill one full event, and I would share the results in a short write-up.')
+   +row('Risk','Some interns live in Boston and commute out, so I would hold it right after work, near their offices.')
+   +row('Cost and my role','Limited upfront investment, subject to venue costs, which I would confirm before booking. I would handle the outreach, venue contact and coordination.')
+   +row('Next','Once the pilot meets its goal, expand to Burlington, Framingham and Quincy. The same analysis applies to any city 222 operates in.')
    +'</div>';
   var split='<div class="split"><p class="splitt"><b>'+num(TOTAL)+'</b> Co-op internships in the top 20 Massachusetts towns for Northeastern students</p><div class="splitbar"><i style="width:'+pc+'%;background:var(--live);opacity:.8"></i>'+CL.map(function(c){return '<i style="width:'+(c.sum/TOTAL*100).toFixed(2)+'%;background:'+c.c+'"></i>';}).join("")+'</div>'
-   +'<div class="splitrow"><span class="k" style="background:var(--live)"></span><p><b>'+num(CS)+'</b> <span class="muted">('+pc+'%)</span> are in '+esc(evList)+', where 222 has events.</p></div>'
-   +'<div class="splitrow"><span class="k" style="background:'+cg+'"></span><p><b>'+num(GS)+'</b> <span class="muted">('+pg+'%)</span> are in the other '+GAP.length+' towns, where 222 has no events. <span class="muted">The colors are the '+CL.length+' areas.</span></p></div></div>';
+   +'<div class="splitrow"><span class="k" style="background:var(--live)"></span><p><b>'+num(CS)+'</b> <span class="muted">('+pc+'%)</span> are in '+esc(evList)+', Boston’s inner core.</p></div>'
+   +'<div class="splitrow"><span class="k" style="background:'+cg+'"></span><p><b>'+num(GS)+'</b> <span class="muted">('+pg+'%)</span> are in the other '+GAP.length+' towns, outside the inner core. <span class="muted">The colors are the '+CL.length+' areas.</span></p></div></div>';
   function sec(id,body){return '<section class="sec" id="'+id+'">'+body+'</section>';}
   var shortv='<div class="rows sum panel">'
    +row('The problem','<b>Co-op interns often work in a town where they know no one.</b> A Co-op is a six-month, full-time, paid internship that Northeastern students do.')
-   +row('The gap','<b>222 has no events in '+GAP.length+' of the 20 towns where most of them work.</b> That is '+pg+'% of Co-op internships in the top 20 Massachusetts towns for Northeastern students. These figures cover Northeastern students only, so the total number of interns in these towns is much higher.')
-   +row('The idea','<b>Start in Waltham.</b> Waltham has '+num(w.t)+' Co-op internships, the most of any town without a 222 event.')
+   +row('The opportunity','<b>'+GAP.length+' of the 20 towns where most of them work are outside Boston’s inner core of Boston, Cambridge, Somerville and Brookline.</b> These '+GAP.length+' towns hold '+pg+'% of Co-op internships in the top 20 Massachusetts towns for Northeastern students. These figures cover Northeastern students only, so the wider intern market could be considerably larger.')
+   +row('The idea','<b>Start in Waltham.</b> Waltham has '+num(w.t)+' Co-op internships, the most of any town outside Boston’s inner core.')
    +'</div>'+video();
-  var mapS='<h2>Where Co-op interns work, and where 222 has events</h2><p class="muted">Tap a town or an event for details.</p>'
-   +'<div class="mapbox">'+mapSvg()+'<div class="legend" style="margin-bottom:0">'+lg+'</div><div class="legend" style="margin-top:4px"><span><b>Has a 222 event:</b></span><span><span class="sw cov"></span>Town</span><span><span class="sw ev"></span>Event location</span></div></div>'
+  var mapS='<h2>Where Co-op interns work, and where 222 events are listed</h2><p class="muted">Tap a town or an event for details.</p>'
+   +'<div class="mapbox">'+mapSvg()+'<div class="legend" style="margin-bottom:0">'+lg+'</div><div class="legend" style="margin-top:4px"><span><b>Inner core:</b></span><span><span class="sw cov"></span>Town</span><span><span class="sw ev"></span>Listed 222 event</span></div></div>'
    +''
    +'<div id="panel">'+panel()+'</div>';
-  var planS='<h2>The plan</h2><div id="first" class="panel" style="margin-top:18px"><h3 class="h3">Proposed first event: Waltham</h3>'+first+'</div><h3 class="h3" style="margin-top:40px">More detail</h3><div class="ddwrap">'+(dd('nums','nums','The numbers','Co-op internships in the top 20 Massachusetts towns',split) + dd('gap','gap','The '+GAP.length+' towns, grouped into '+CL.length+' areas','Nearby towns grouped together. Even the smallest area has '+num(small.sum)+' Co-op internships','<p class="muted">I grouped the '+GAP.length+' towns with no 222 events into '+CL.length+' areas of nearby towns. Each has enough Co-op interns for an event, from '+num(small.sum)+' in '+esc(small.n)+' to '+num(big.sum)+' in '+esc(big.n)+'. In each area, I would start with the town that has the most Co-op internships.</p><div style="height:6px"></div>'+clusters()) + dd('start','start','Candidate venues','One option in each area, each takes group bookings',venues()))+'</div>';
+  var planS='<h2>The plan</h2><div id="first" class="panel" style="margin-top:18px"><h3 class="h3">Proposed first event: Waltham</h3>'+first+'</div><h3 class="h3" style="margin-top:40px">More details</h3><div class="ddwrap">'+(dd('nums','nums','The numbers','Co-op internships in the top 20 Massachusetts towns',split) + dd('gap','gap','The '+GAP.length+' towns, grouped into '+CL.length+' areas','Nearby towns grouped together. Even the smallest area has '+num(small.sum)+' Co-op internships','<p class="muted">I grouped the '+GAP.length+' towns outside the inner core into '+CL.length+' areas of nearby towns. Each represents a potential audience for a pilot event, from '+num(small.sum)+' in '+esc(small.n)+' to '+num(big.sum)+' in '+esc(big.n)+'. In each area, I would start with the town that has the most Co-op internships.</p><div style="height:6px"></div>'+clusters()) + dd('start','start','Candidate venues','One option in each area, each takes group bookings',venues()))+'</div>';
   var aboutS='<h2>About me</h2><div class="about"><p class="first">I am '+esc(ME.name)+', a Northeastern student studying Data Science and Business Administration, graduating in May 2027.</p>'
    +'<p>I have called 4 countries home: India, Singapore, the UK for a semester, and now the US. When I came back to Singapore, the city I grew up in, for my Co-op, my friends had scattered to universities across the world. It was still home, yet it felt quiet.</p>'
    +'<div class="why"><h3 class="h3">Why 222</h3>'
@@ -342,9 +342,10 @@ function render(){
    +'<p style="margin:0">No student should have to feel that way in a place full of people. This page shows where I could start engineering chance for them in Greater Boston.</p></div></div>';
   var contactS='<div class="plainask"><div class="ask"><h2>Would you be open to a <span style="white-space:nowrap">15-minute</span> call?</h2><div class="emails"><p class="em">'+esc(ME.email)+'</p><p class="em">'+esc(ME.email2)+'</p></div></div></div>'+photo();
   app.innerHTML='<div id="top"></div><header class="hero">'
-   +'<h1><span class="h1a">Where 222 could go next:</span> <span class="bignum">'+num(GS)+'</span> <span class="h1c"><span style="white-space:nowrap">Co<span class="hy">-</span>op</span> internships across <span class="pop">'+GAP.length+' Greater Boston towns</span> with no 222 events.</span></h1>'
+   +'<h1><span class="h1a">Where 222 could go next:</span> <span class="bignum">'+num(GS)+'</span> <span class="h1c"><span style="white-space:nowrap">Co<span class="hy">-</span>op</span> internships across <span class="pop">'+GAP.length+' Greater Boston towns</span> outside Boston’s inner core.</span></h1>'
+   +'<p class="pitch">What if 222 used Northeastern’s Co-op program as a repeatable growth channel, bringing its events closer to where young professionals work?</p>'
    +'<p class="byline">By Suhana Singh Madia</p></header>'
-   +shortv+sec('plan',planS)+sec('map',mapS)+sec('about',aboutS)+sec('contact',contactS);
+   +shortv+sec('plan',planS)+sec('map',mapS)+sec('about',aboutS)+sec('contact',contactS)+'<p class="method">222 event locations reflect publicly available information and may not represent its complete event or venue network.</p>';
 }
 app.addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(!b)return;var a=b.getAttribute("data-a"),v=b.getAttribute("data-v");
   if(a==="t"){S.sel=v;}else if(a==="o"){S.sel="o:"+v;}else if(a==="f"){S.f=v;}
