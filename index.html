@@ -215,12 +215,17 @@ details.dd>summary b{font-size:1.1rem}
 th{font-size:.8rem}
 .pitch{font-size:1.2rem;line-height:1.5;color:var(--ink);max-width:36em;margin:18px 0 0;font-weight:500}
 .method{font-size:.8rem!important;color:var(--muted);margin:56px 0 0;max-width:40em;line-height:1.5}
+.vid{display:flex;align-items:center;gap:18px;margin:18px 0 0;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:18px;text-decoration:none;color:var(--ink)}
+.vid:hover{border-color:var(--pop)}
+.vid b{display:block;font-size:1.05rem}
+.play{flex:none;width:48px;height:48px;border-radius:50%;background:var(--pop);position:relative}
+.play::after{content:"";position:absolute;left:19px;top:14px;border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent #16221A}
 </style></head><body>
 <div class="nav"><div><a href="#top">Summary</a><a href="#plan">The plan</a><a href="#map">Map</a><a href="#about">About me</a></div></div>
 <main id="app"></main>
 <script>
 var T=[{"n":"Boston","la":42.3601,"lo":-71.0589,"mi":0.0,"t":20342},{"n":"Cambridge","la":42.3736,"lo":-71.1097,"mi":2.8,"t":5002},{"n":"Waltham","la":42.3765,"lo":-71.2356,"mi":9.1,"t":1310},{"n":"Somerville","la":42.3876,"lo":-71.0995,"mi":2.8,"t":864},{"n":"Burlington","la":42.5048,"lo":-71.1956,"mi":12.2,"t":827},{"n":"Framingham","la":42.2793,"lo":-71.4162,"mi":19.1,"t":747},{"n":"Lexington","la":42.4473,"lo":-71.2245,"mi":10.4,"t":660},{"n":"Bedford","la":42.4906,"lo":-71.276,"mi":14.3,"t":546},{"n":"Billerica","la":42.5584,"lo":-71.2689,"mi":17.4,"t":462},{"n":"Andover","la":42.6583,"lo":-71.1368,"mi":21.0,"t":453},{"n":"Watertown","la":42.3709,"lo":-71.1828,"mi":6.4,"t":448},{"n":"Needham","la":42.2809,"lo":-71.2377,"mi":10.6,"t":444},{"n":"Woburn","la":42.4793,"lo":-71.1523,"mi":9.5,"t":419},{"n":"Newton","la":42.337,"lo":-71.2092,"mi":7.8,"t":330},{"n":"Quincy","la":42.2529,"lo":-71.0023,"mi":8.0,"t":320},{"n":"Acton","la":42.4851,"lo":-71.4329,"mi":20.9,"t":309},{"n":"Norwood","la":42.1945,"lo":-71.1995,"mi":13.5,"t":301},{"n":"Marlborough","la":42.3459,"lo":-71.5523,"mi":25.2,"t":297},{"n":"Wilmington","la":42.5465,"lo":-71.1737,"mi":14.1,"t":288},{"n":"Brookline","la":42.3318,"lo":-71.1212,"mi":3.7,"t":265}];
-var ME={name:"Suhana",email:"suhana.sm07@gmail.com",email2:"madia.s@northeastern.edu",video:"",thumb:"",photo:"",photoCaption:"My first sketch of 222, drawn by hand."};
+var ME={name:"Suhana",email:"suhana.sm07@gmail.com",email2:"madia.s@northeastern.edu",video:"https://youtube.com/shorts/26DbVbRwD8Q",thumb:"",photo:"",photoCaption:"My first sketch of 222, drawn by hand."};
 var O=[
  {n:"Somerville",town:"Somerville",la:42.3876,lo:-71.0995,d:"American dinner and bowling"},
  {n:"Seaport, Boston",town:"Boston",la:42.3519,lo:-71.0434,d:"Costumed dinner and private bar"},
@@ -302,7 +307,7 @@ function clusters(){var mx=CL[0].sum;return CL.map(function(c){var v=VEN.filter(
 function venues(){return VEN.map(function(v){var t=tw(v.town);return '<div class="card"><span class="tag" style="border-color:'+t.cl.c+';color:'+t.cl.c+'">'+esc(t.cl.n)+' · '+esc(v.town)+'</span><h3>'+esc(v.n)+'</h3><p class="small muted">'+esc(v.t)+' · '+esc(v.a)+'</p><ul class="small" style="margin:8px 0;padding-left:18px">'+v.f.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul><p class="small" style="margin:0"><b>To confirm:</b> <span class="muted">'+esc(v.c)+'</span></p></div>';}).join("");}
 function row(k,v){return '<div class="row"><div class="rk">'+k+'</div><div class="rv">'+v+'</div></div>';}
 function dd(k,id,title,sub,body){return '<details class="dd" data-k="'+k+'"'+(id?' id="'+id+'"':'')+(S.open[k]?' open':'')+'><summary><span><b class="serif">'+title+'</b><span class="small muted">'+sub+'</span></span></summary><div class="ddb">'+body+'</div></details>';}
-function video(){return ME.video?'<a class="vid" href="'+esc(ME.video)+'" target="_blank" rel="noopener">'+(ME.thumb?'<img src="'+esc(ME.thumb)+'" alt="">':'')+'<span><b>Watch the 60-second walkthrough</b><span class="small muted">Suhana explains the map in one minute.</span></span></a>':'';}
+function video(){return ME.video?'<a class="vid" href="'+esc(ME.video)+'" target="_blank" rel="noopener">'+(ME.thumb?'<img src="'+esc(ME.thumb)+'" alt="">':'')+'<span class="play" aria-hidden="true"></span><span><b>Watch the one-minute overview</b><span class="small muted">The plan in my own words, with the map.</span></span></a>':'';}
 function photo(){return ME.photo?'<figure><img src="'+esc(ME.photo)+'" alt="'+esc(ME.photoCaption)+'"><figcaption>'+esc(ME.photoCaption)+'</figcaption></figure>':'';}
 function render(){
   var w=tw("Waltham"),names=COV.map(function(t){return t.n;});
